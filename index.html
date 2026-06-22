@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Language Translator</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌍 Language Translator</h1>
+
+    <p class="subtitle">
+        Translate text instantly into multiple languages
+    </p>
+
+    <form method="POST">
+
+        <textarea
+            name="text"
+            rows="6"
+            placeholder="Type your text here..."
+            required></textarea>
+
+        <div class="language-box">
+
+            <div class="select-group">
+                <label>Source Language</label>
+                <select name="source">
+                    {% for lang in languages %}
+                    <option value="{{ lang }}">{{ lang }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="select-group">
+                <label>Target Language</label>
+                <select name="target">
+                    {% for lang in languages %}
+                    <option value="{{ lang }}">{{ lang }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="translate-btn">
+            Translate 🚀
+        </button>
+
+    </form>
+
+    {% if translated_text %}
+    <div class="result">
+
+        <h3>Translated Text</h3>
+
+        <textarea
+            id="resultText"
+            rows="6"
+            readonly>{{ translated_text }}</textarea>
+
+        <button
+            class="copy-btn"
+            onclick="copyText()">
+            📋 Copy Translation
+        </button>
+
+        <button
+            class="copy-btn"
+            onclick="downloadText()">
+            ⬇ Download as TXT
+        </button>
+
+
+    </div>
+    {% endif %}
+
+    <div class="footer">
+        Developed using Python Flask & Google Translator
+    </div>
+
+</div>
+
+<script>
+function copyText() {
+    let copyText = document.getElementById("resultText");
+
+    copyText.select();
+    copyText.setSelectionRange(0, 99999);
+
+    navigator.clipboard.writeText(copyText.value);
+
+    alert("Translation Copied!");
+}
+
+function downloadText() {
+    let text = document.getElementById("resultText").value;
+
+    let blob = new Blob(
+        [text],
+        { type: "text/plain" }
+    );
+
+    let link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+
+    link.download = "translated_text.txt";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    document.body.removeChild(link);
+}
+
+</script>
+
+</body>
+</html>
+
