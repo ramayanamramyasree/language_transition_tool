@@ -30,11 +30,9 @@ language_translation_tool/
 ├── app.py
 ├── requirements.txt
 │
-├── templates/
-│   └── index.html
+├── index.html
 │
-└── static/
-    └── style.css
+└──style.css
 ```
 
 ## ▶️ How to Run
@@ -71,7 +69,6 @@ http://127.0.0.1:5000
 * View translated output
 * Copy translation
 * Download translation as a text file
-* Listen to translated text using Text-to-Speech
 
 ## 🎯 Future Enhancements
 
